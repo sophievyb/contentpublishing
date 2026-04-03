@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КиберЩит · Занятие 4: Цифровой след, контент и самооценка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e3a3e, #0f2a2a);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .presentation-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .slide {
+            display: none;
+            background: #fef9e7;
+            border-radius: 80px;
+            padding: 50px 60px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 0 6px #6abf69, 0 0 0 12px #1e3a3e;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 900;
+            color: #1e3a3e;
+            border-left: 15px solid #6abf69;
+            padding-left: 25px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 48px;
+            color: #1e3a3e;
+            margin: 20px 0;
+        }
+
+        .tagline {
+            background: #ffe0b0;
+            border-radius: 70px;
+            padding: 20px 35px;
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d8f40;
+            text-align: center;
+            margin: 30px 0;
+            border: 3px dashed #6abf69;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: #fff5e0;
+            border: 4px solid #6abf69;
+            border-radius: 50px;
+            padding: 25px;
+            font-size: 22px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .message-card {
+            background: #f9f4e9;
+            border: 4px solid #c0a86a;
+            border-radius: 50px;
+            padding: 25px;
+            font-size: 22px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .flag-list {
+            background: #ffe0b0;
+            border-radius: 50px;
+            padding: 25px;
+            margin: 20px 0;
+            font-size: 22px;
+        }
+
+        .red-flag { color: #c62828; font-weight: 700; }
+        .green-flag { color: #2e7d32; font-weight: 700; }
+
+        .roleplay {
+            background: #e8f0fe;
+            border-radius: 60px;
+            padding: 35px;
+            margin: 30px 0;
+            border-left: 15px solid #6abf69;
+            font-size: 24px;
+            font-style: italic;
+        }
+
+        .button {
+            background: #6abf69;
+            color: #1e3a3e;
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+            margin: 10px 5px;
+        }
+
+        .button:hover {
+            background: #4fa84e;
+            transform: scale(1.02);
+        }
+
+        .hidden-answer {
+            display: none;
+            background: #e0f0e0;
+            border-radius: 50px;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 22px;
+        }
+
+        .active-answer {
+            display: block;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .nav-btn {
+            background: #6abf69;
+            border: none;
+            color: #1e3a3e;
+            font-size: 32px;
+            font-weight: 800;
+            padding: 15px 45px;
+            border-radius: 70px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #4fa84e;
+            transform: scale(1.05);
+        }
+
+        .slide-counter {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 24px;
+            color: #ffe0b0;
+            font-weight: 600;
+            background: #1e3a3ecc;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 60px;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .question-box {
+            background: #f0e6d2;
+            border: 3px solid #6abf69;
+            border-radius: 50px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .question-box p {
+            font-size: 26px;
+            font-weight: 600;
+            color: #1e3a3e;
+        }
+
+        .stats-box {
+            background: #d9e9ff;
+            border-radius: 50px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .lecture-block {
+            background: #e6f0fa;
+            border-radius: 60px;
+            padding: 35px;
+            margin: 25px 0;
+            font-size: 24px;
+            line-height: 1.5;
+        }
+
+        .game-feedback {
+            margin-top: 30px;
+            font-size: 24px;
+            padding: 20px;
+            border-radius: 50px;
+            display: none;
+        }
+
+        .scene-description {
+            background: #fdf0dc;
+            border-radius: 60px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 22px;
+            border-left: 8px solid #6abf69;
+        }
+
+        .joke {
+            background: #fff0d6;
+            border-radius: 60px;
+            padding: 30px;
+            margin: 25px 0;
+            font-size: 24px;
+            text-align: center;
+            border: 2px solid #6abf69;
+        }
+
+        @media (max-width: 700px) {
+            .slide { padding: 25px; }
+            h1 { font-size: 40px; }
+            h2 { font-size: 32px; }
+            .nav-btn { padding: 12px 25px; font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-container">
+    <div class="slide-counter">
+        📖 СЛАЙД <span id="currentSlide">1</span> / <span id="totalSlides">30</span>
+    </div>
+
+    <!-- Слайд 1: Вступление -->
+    <div class="slide active" id="slide1">
+        <h1>👣 ЗАНЯТИЕ 4</h1>
+        <div class="tagline">
+            Цифровой след, контент и самооценка
+        </div>
+        <div style="text-align: center; margin: 50px 0;">
+            <p style="font-size: 36px; color: #1e3a3e; font-weight: 800;">То, что ты публикуешь сегодня, увидят завтра.</p>
+            <div class="stats-box">
+                <p>📊 70% работодателей проверяют соцсети кандидатов</p>
+                <p>📊 80% постов можно найти через поиск по имени через годы</p>
+                <p>📊 Алгоритмы показывают тебе то, что удерживает твоё внимание</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 2: Приветствие -->
+    <div class="slide" id="slide2">
+        <h2>👋 ПРИВЕТСТВИЕ</h2>
+        <div class="lecture-block">
+            <p>На прошлых занятиях мы учились распознавать манипуляции, фишинг и давление. Сегодня поговорим о том, что остаётся после нас в интернете — о цифровом следе. И о том, как контент влияет на наше настроение и самооценку.</p>
+        </div>
+        <div class="question-box">
+            <p>💬 Вопрос: кто-нибудь находил в интернете свои старые фото или посты, которые уже забыл? Что чувствовали?</p>
+        </div>
+    </div>
+
+    <!-- Слайд 3: Разогрев — что здесь не так? -->
+    <div class="slide" id="slide3">
+        <h2>⚡ РАЗОГРЕВ: ЧТО ЗДЕСЬ НЕ ТАК?</h2>
+        <div class="grid-2">
+            <div class="card" onclick="toggleAnswer(this)"><p>1️⃣ «Выложу своё фото с геолокацией дома»</p><div class="hidden-answer">🔴 Опасно — можно узнать, где ты живёшь.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>2️⃣ «Напишу пост про учителя, он всё равно не увидит»</p><div class="hidden-answer">🔴 Может увидеть через годы, когда ты пойдёшь работать.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>3️⃣ «Никто не читает мои старые посты, можно удалить»</p><div class="hidden-answer">⚠️ Удалить можно, но архивы остаются.</div></div>
+        </div>
+        <div class="question-box"><p>👉 Подними руку, если ты задумывался о том, что публикуешь.</p></div>
+    </div>
+
+    <!-- Слайд 4: Проблемный кейс -->
+    <div class="slide" id="slide4">
+        <h2>📖 ПРОБЛЕМНЫЙ КЕЙС</h2>
+        <div class="roleplay">
+            «Аня в 13 лет выложила смешное видео с подругой, где они дурачились. Через 5 лет она поступала в вуз на журналистику. Приёмная комиссия нашла это видео и подумала, что она несерьёзная. Ане отказали.»
+        </div>
+        <div class="question-box">
+            <p>❓ Вопросы:</p>
+            <ul>
+                <li>Почему видео нашлось спустя годы?</li>
+                <li>Что бы ты посоветовал Ане?</li>
+                <li>Можно ли было этого избежать?</li>
+            </ul>
+        </div>
+        <div class="flag-list">
+            <p><span class="red-flag">🎯 Итог:</span> Цифровой след остаётся навсегда. Даже удалённое может сохраниться в архивах или скриншотах.</p>
+        </div>
+    </div>
+
+    <!-- Слайд 5: Цели занятия -->
+    <div class="slide" id="slide5">
+        <h2>🎯 ЦЕЛИ ЗАНЯТИЯ</h2>
+        <ul style="font-size: 28px; margin-left: 60px;">
+            <li>✅ понимать, что такое цифровой след</li>
+            <li>✅ знать, какие публикации могут навредить в будущем</li>
+            <li>✅ понимать, как алгоритмы влияют на самооценку</li>
+            <li>✅ сформулировать личные правила публикаций</li>
+        </ul>
+    </div>
+
+    <!-- Слайд 6: Что такое цифровой след? -->
+    <div class="slide" id="slide6">
+        <h2>📘 ЧТО ТАКОЕ ЦИФРОВОЙ СЛЕД?</h2>
+        <div class="lecture-block">
+            <p><strong>Цифровой след</strong> — это вся информация о тебе в интернете: посты, комментарии, лайки, фото, поисковые запросы, геолокация. Он делится на активный (то, что ты публикуешь сам) и пассивный (то, что собирают сайты без твоего ведома).</p>
+            <p>Это остаётся навсегда. Даже если ты удалишь пост, он мог сохраниться в архивах, кэше поисковиков или на скриншотах у других людей.</p>
+        </div>
+        <div class="flag-list">
+            <p><span class="red-flag">📌 Важно:</span> 70% работодателей проверяют соцсети кандидатов. То, что ты пишешь сегодня, может повлиять на твою карьеру через 10 лет.</p>
+        </div>
+    </div>
+
+    <!-- Слайд 7: 30+ вещей, которые нельзя публиковать (часть 1) -->
+    <div class="slide" id="slide7">
+        <h2>🚫 ЧТО НЕЛЬЗЯ ПУБЛИКОВАТЬ (1–15)</h2>
+        <div class="grid-3">
+            <div class="card" onclick="toggleAnswer(this)"><p>1. Паспорт, права, СНИЛС</p><div class="hidden-answer">Кража личности, кредиты на твоё имя.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>2. Фото банковской карты</p><div class="hidden-answer">Могут украсть деньги.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>3. Домашний адрес</p><div class="hidden-answer">Незваные гости, воры.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>4. Геолокация в реальном времени</p><div class="hidden-answer">Показываешь, что тебя нет дома.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>5. Фото билетов</p><div class="hidden-answer">Штрихкод скопируют и попадут вместо тебя.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>6. Крупные покупки</p><div class="hidden-answer">Могут ограбить.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>7. Интимные фото</p><div class="hidden-answer">Шантаж, сливы.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>8. Чужие фото без спроса</p><div class="hidden-answer">Нарушение прав, ссора.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>9. Пароли и логины</p><div class="hidden-answer">Очевидно — взлом.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>10. Оскорбления и грубость</p><div class="hidden-answer">Потом стыдно, могут уволить.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>11. Информация о болезни</p><div class="hidden-answer">Могут использовать против тебя.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>12. Политические посты</p><div class="hidden-answer">Проблемы в будущем.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>13. Скриншоты переписок</p><div class="hidden-answer">Нарушение приватности.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>14. Расписание</p><div class="hidden-answer">Знают, где ты будешь.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>15. Фото с больничного</p><div class="hidden-answer">Могут заподозрить обман.</div></div>
+        </div>
+    </div>
+
+    <!-- Слайд 8: 30+ вещей, которые нельзя публиковать (часть 2) -->
+    <div class="slide" id="slide8">
+        <h2>🚫 ЧТО НЕЛЬЗЯ ПУБЛИКОВАТЬ (16–30)</h2>
+        <div class="grid-3">
+            <div class="card" onclick="toggleAnswer(this)"><p>16. Негатив о школе/работе</p><div class="hidden-answer">Увидят учителя/начальники.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>17. Фото с закрытыми глазами</p><div class="hidden-answer">Над тобой посмеются.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>18. Танцы на уроке</p><div class="hidden-answer">Учитель расстроится.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>19. Свои оценки</p><div class="hidden-answer">Завистники будут травить.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>20. Где ты учишься</p><div class="hidden-answer">Могут прийти к школе.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>21. Что ты ищешь в интернете</p><div class="hidden-answer">Алгоритмы используют против тебя.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>22. Свои мечты и страхи</p><div class="hidden-answer">Могут использовать для манипуляции.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>23. Чужие секреты</p><div class="hidden-answer">Потеряешь друзей.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>24. Плохие отзывы о врачах</p><div class="hidden-answer">Суд за клевету.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>25. Фото с чужой тарелкой</p><div class="hidden-answer">Обвинят в воровстве.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>26. Свои планы на отпуск</p><div class="hidden-answer">Воры узнают, что дома никого нет.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>27. Номер телефона</p><div class="hidden-answer">Спам, мошенники.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>28. Фото из раздевалки</p><div class="hidden-answer">Нарушение приватности.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>29. Свои комплексы</p><div class="hidden-answer">Могут использовать для травли.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>30. Видео, где кто-то страдает</p><div class="hidden-answer">Обвинят в издевательствах.</div></div>
+        </div>
+    </div>
+
+    <!-- Слайд 9: Машина времени — 30 последствий (1–10) -->
+    <div class="slide" id="slide9">
+        <h2>⏳ МАШИНА ВРЕМЕНИ: 30 ПОСЛЕДСТВИЙ (1–10)</h2>
+        <div class="grid-2">
+            <div class="card" onclick="toggleAnswer(this)"><p>1. Фото в купальнике в 14 лет — через 5 лет видит приёмная комиссия</p><div class="hidden-answer">Могут отказать в поступлении.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>2. Пост «ненавижу школу» через 7 лет видит работодатель</p><div class="hidden-answer">Не возьмут на работу.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>3. Видео с вечеринки через 3 года находят родители</p><div class="hidden-answer">Скандал, наказание.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>4. Смешное фото с подругой без спроса</p><div class="hidden-answer">Ссора, потеря дружбы.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>5. Паспорт «прикола ради»</p><div class="hidden-answer">Кража личности, кредиты.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>6. Геолокация дома в сторис</p><div class="hidden-answer">Незваные гости, кража.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>7. Грубый комментарий под видео через 6 лет всплывает на работе</p><div class="hidden-answer">Увольнение.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>8. Дневник в блоге читает парень/девушка через 10 лет</p><div class="hidden-answer">Неловкость, может изменить мнение.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>9. Фейковое AI-видео с твоим лицом</p><div class="hidden-answer">Шантаж, репутация под угрозой.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>10. Лайки на провокационных постах</p><div class="hidden-answer">Родители увидят, проблемы в школе.</div></div>
+        </div>
+    </div>
+
+    <!-- Слайд 10: Машина времени — 30 последствий (11–20) -->
+    <div class="slide" id="slide10">
+        <h2>⏳ МАШИНА ВРЕМЕНИ: 30 ПОСЛЕДСТВИЙ (11–20)</h2>
+        <div class="grid-2">
+            <div class="card" onclick="toggleAnswer(this)"><p>11. Старые фото всплывают в поиске по имени</p><div class="hidden-answer">Одноклассники смеются.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>12. Твит 5-летней давности становится мемом</p><div class="hidden-answer">Цитируют СМИ, травля.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>13. Слив переписки с другом</p><div class="hidden-answer">Потеря доверия.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>14. Учитель нашёл твой старый блог</p><div class="hidden-answer">Вызов родителей.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>15. Реклама на основе твоих секретных интересов</p><div class="hidden-answer">Неловко перед семьёй.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>16. Ты искал информацию о болезни — потом везде реклама лекарств</p><div class="hidden-answer">Навязчиво.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>17. Твои фото используют для фейковых аккаунтов знакомств</p><div class="hidden-answer">Узнают знакомые, скандал.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>18. Ты выложил фото билета на самолёт — штрихкод скопировали</p><div class="hidden-answer">Посадят другого.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>19. Ты написал о своей мечте — потом везде реклама курсов</p><div class="hidden-answer">Навязчиво, раздражает.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>20. Ты участвовал в сомнительном опросе — начался спам</p><div class="hidden-answer">Мошенники звонят.</div></div>
+        </div>
+    </div>
+
+    <!-- Слайд 11: Машина времени — 30 последствий (21–30) -->
+    <div class="slide" id="slide11">
+        <h2>⏳ МАШИНА ВРЕМЕНИ: 30 ПОСЛЕДСТВИЙ (21–30)</h2>
+        <div class="grid-2">
+            <div class="card" onclick="toggleAnswer(this)"><p>21. Ты оставил отзыв с фото — компания использует твоё лицо в рекламе</p><div class="hidden-answer">Без разрешения.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>22. Ты выложил фото новой вещи до её получения</p><div class="hidden-answer">Мошенники узнали.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>23. Ты написал, что уезжаешь в отпуск</p><div class="hidden-answer">Воры в курсе.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>24. Твои старые фото в неловкой ситуации всплывают перед новыми друзьями</p><div class="hidden-answer">Стыдно.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>25. Ты лайкнул пост с экстремистским контентом</p><div class="hidden-answer">Проблемы с законом.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>26. Ты выложил своё резюме с адресом</p><div class="hidden-answer">Мошенники звонят.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>27. Ты подписался на канал с фейками</p><div class="hidden-answer">Тебя считают глупым.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>28. Ты опубликовал чужое фото без спроса</p><div class="hidden-answer">Судебный иск.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>29. Ты используешь один пароль везде — взломали всё</p><div class="hidden-answer">Потеря всех аккаунтов.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>30. Ты не удалил старый аккаунт — его взломали и пишут спам</p><div class="hidden-answer">Друзья думают, что это ты.</div></div>
+        </div>
+    </div>
+
+    <!-- Слайд 12: Алгоритмы и самооценка -->
+    <div class="slide" id="slide12">
+        <h2>📊 КАК АЛГОРИТМЫ ВЛИЯЮТ НА ТВОЁ НАСТРОЕНИЕ?</h2>
+        <div class="lecture-block">
+            <p>Соцсети показывают тебе то, что ты чаще смотришь. Если ты смотришь фото идеальных тел — алгоритм будет подсовывать их ещё больше. Ты начинаешь сравнивать себя с отфотошопленными картинками и чувствуешь себя недостаточно хорошим.</p>
+            <p><strong>Что делать?</strong> Отписывайся от аккаунтов, которые вызывают грусть. Подписывайся на полезные и вдохновляющие каналы. Помни: в интернете всё приукрашено.</p>
+        </div>
+        <div class="flag-list">
+            <p class="green-flag">💡 Эксперимент: введи в поиске «красивые люди» — через час у тебя будет реклама фитнеса. Введи «смешные котики» — через час реклама корма. Алгоритмы следят за тобой.</p>
+        </div>
+    </div>
+
+    <!-- Слайд 13: Практика 1 — найди последствия -->
+    <div class="slide" id="slide13">
+        <h2>🔍 ПРАКТИКА 1: НАЙДИ ПОСЛЕДСТВИЯ</h2>
+        <div class="roleplay">Ситуация: Ты выложил фото, где ты с друзьями в школе, с геолокацией «школа №7». Что может произойти?</div>
+        <div class="question-box"><p>❓ Какие могут быть последствия? (минимум 3)</p>
+            <div class="button" onclick="revealAnswer('geoAnswer')">Показать ответ</div>
+            <div id="geoAnswer" class="hidden-answer">✅ 1) Недоброжелатели могут прийти к школе. 2) Родители увидят, где ты был. 3) Мошенники могут использовать для шантажа.</div>
+        </div>
+    </div>
+
+    <!-- Слайд 14: Практика 2 — проверим себя -->
+    <div class="slide" id="slide14">
+        <h2>🔎 ПРАКТИКА 2: ПРОВЕРЬ СЕБЯ</h2>
+        <div class="question-box"><p>❓ Что ты можешь найти о себе в интернете? (попробуй дома, с родителями)</p></div>
+        <div class="flag-list"><p class="green-flag">💡 Домашнее задание: введи своё имя и фамилию в поиск. Посмотри, что есть в открытом доступе. Если ничего — хорошо, но помни, что след всё равно есть.</p></div>
+    </div>
+
+    <!-- Слайд 15: Практика 3 — личные правила -->
+    <div class="slide" id="slide15">
+        <h2>📝 ПРАКТИКА 3: 5 ЛИЧНЫХ ПРАВИЛ</h2>
+        <div class="lecture-block">
+            <p>Сформулируй 5 правил публикаций, которых ты будешь придерживаться. Примеры:</p>
+            <ul>
+                <li>1. Никогда не выкладываю паспорт и адрес.</li>
+                <li>2. Думаю, увидят ли это мои родители или будущий начальник.</li>
+                <li>3. Спрашиваю разрешения у друзей на их фото.</li>
+                <li>4. Не пишу плохое об учителях и школе.</li>
+                <li>5. Не выкладываю геолокацию дома.</li>
+            </ul>
+        </div>
+        <div class="question-box"><p>✏️ Запиши свои 5 правил (можно в заметках).</p></div>
+    </div>
+
+    <!-- Слайд 16: Рефлексия -->
+    <div class="slide" id="slide16">
+        <h2>🤔 РЕФЛЕКСИЯ</h2>
+        <div class="grid-2">
+            <div class="card" onclick="toggleAnswer(this)"><p>📝 Теперь я знаю, что цифровой след — это …</p><div class="hidden-answer">… вся информация обо мне в сети, которая остаётся навсегда.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>📝 Самое важное правило публикаций для меня —</p><div class="hidden-answer">… думать, увидят ли это через 5 лет.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>📝 Алгоритмы соцсетей могут влиять на мою самооценку, поэтому я …</p><div class="hidden-answer">… отписываюсь от аккаунтов, которые вызывают грусть.</div></div>
+        </div>
+    </div>
+
+    <!-- Слайд 17: Челлендж -->
+    <div class="slide" id="slide17">
+        <div class="challenge" style="background: #ffe5b4; border-radius: 80px; padding: 40px; text-align: center;">
+            <h2 style="font-size: 44px;">🎯 ЧЕЛЛЕНДЖ</h2>
+            <p style="font-size: 28px;">Попробуй найти информацию о себе в интернете (с разрешения родителей). Запиши, что нашлось. Придумай 5 личных правил.</p>
+            <div class="button" onclick="alert('Молодец! Сохрани правила и поделись на следующем занятии.')">📝 ЗАПОМНИТЬ</div>
+        </div>
+    </div>
+
+    <!-- Слайд 18: БОНУС — Стоп-кадр (смешная история) -->
+    <div class="slide" id="slide18">
+        <h2>😂 БОНУС: «СТОП-КАДР» (СМЕШНАЯ ИСТОРИЯ)</h2>
+        <div class="scene-description">
+            <p><strong>Коля выложил фото, где он в пижаме с чашкой чая, и подписал: «Домашний уют».</strong> Через год он забыл про это фото. Когда он подавал заявку на стажировку, HR нашла это фото и подумала, что он слишком расслабленный. Ему отказали. Коля теперь всегда думает, прежде чем выложить фото.</p>
+        </div>
+        <div class="question-box">
+            <p>❓ Почему Коля не подумал о последствиях? Что бы ты ему посоветовал?</p>
+            <div class="button" onclick="revealAnswer('kolaAnswer')">Показать ответ</div>
+            <div id="kolaAnswer" class="hidden-answer">✅ Он не учитывал, что работодатели проверяют соцсети. Совет: представь, что фото увидит твой будущий начальник или бабушка. Если стыдно — не выкладывай.</div>
+        </div>
+    </div>
+
+    <!-- Слайд 19: БОНУС — Найди ошибку в посте -->
+    <div class="slide" id="slide19">
+        <h2>😂 БОНУС: НАЙДИ ОШИБКУ В ПОСТЕ</h2>
+        <div class="roleplay">«Только что купил новый iPhone! #покупка #счастье» (на фото виден чек с номером карты и геолокация дома)</div>
+        <div class="question-box"><p>❓ Какие ошибки допустил автор?</p>
+            <div class="button" onclick="revealAnswer('postError')">Показать ответ</div>
+            <div id="postError" class="hidden-answer">✅ 1) Показал номер карты. 2) Показал геолокацию дома. 3) Рассказал о дорогой покупке — могут ограбить.</div>
+        </div>
+    </div>
+
+    <!-- Слайд 20: БОНУС — Фраза-щит от алгоритмов -->
+    <div class="slide" id="slide20">
+        <h2>🗣️ БОНУС: ФРАЗА-ЩИТ ДЛЯ САМООЦЕНКИ</h2>
+        <div class="roleplay">«Посмотри на этого блогера — у него идеальная жизнь, а у меня нет».</div>
+        <div class="question-box"><p>Что бы ты себе сказал, чтобы не сравнивать?</p>
+            <div class="button" onclick="revealAnswer('selfShield')">Показать пример</div>
+            <div id="selfShield" class="hidden-answer">✅ «В интернете всё приукрашено. У него тоже есть проблемы, просто он их не показывает». «Я ценю себя таким, какой я есть».</div>
+        </div>
+    </div>
+
+    <!-- Слайд 21: БОНУС — Смешная ситуация: как Вера обезвредила алгоритм -->
+    <div class="slide" id="slide21">
+        <h2>😂 БОНУС: «ВЕРА И АЛГОРИТМЫ»</h2>
+        <div class="scene-description">
+            <p>Вера постоянно видела рекламу диет и фитнеса. Она устала и решила обмануть алгоритм: неделю искала в интернете «пицца», «торт», «чипсы». Через неделю реклама сменилась на фастфуд. Вера засмеялась и больше не расстраивалась.</p>
+        </div>
+        <div class="question-box">
+            <p>❓ Какой приём использовала Вера? Почему это сработало?</p>
+            <div class="button" onclick="revealAnswer('veraAnswer')">Показать ответ</div>
+            <div id="veraAnswer" class="hidden-answer">✅ Она специально искала другие темы, чтобы перенастроить алгоритм. Алгоритмы показывают то, что ты ищешь.</div>
+        </div>
+    </div>
+
+    <!-- Слайд 22: БОНУС — Карта доверия (повторение) -->
+    <div class="slide" id="slide22">
+        <h2>👥 КАРТА ДОВЕРИЯ</h2>
+        <div class="lecture-block">
+            <p>Напомни себе: если тебе грустно из-за соцсетей или ты переживаешь из-за комментариев, ты можешь поговорить с:</p>
+            <ul>
+                <li>Родителями</li>
+                <li>Психологом в школе</li>
+                <li>Другом, которому доверяешь</li>
+                <li>Классным руководителем</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Слайд 23: БОНУС — Тест: что нельзя публиковать? -->
+    <div class="slide" id="slide23">
+        <h2>📝 ТЕСТ: ЧТО НЕЛЬЗЯ ПУБЛИКОВАТЬ?</h2>
+        <div class="question-box"><p>Выбери опасный вариант:</p>
+            <div class="button" onclick="showTestFeedback('test1')">Фото с котом</div>
+            <div class="button" onclick="showTestFeedback('test2')">Фото паспорта</div>
+            <div class="button" onclick="showTestFeedback('test3')">Фото завтрака</div>
+            <div id="testFeedback" class="game-feedback"></div>
+        </div>
+    </div>
+
+    <!-- Слайд 24: БОНУС — Ещё смешные ситуации -->
+    <div class="slide" id="slide24">
+        <h2>😂 БОНУС: КОРОТКИЕ ШУТКИ ПРО ЦИФРОВОЙ СЛЕД</h2>
+        <div class="joke">
+            — «Выложу фото паспорта, пусть все знают, какой у меня красивый номер!»<br>
+            — «Отличная идея, кредиты тоже красивые будут».
+        </div>
+        <div class="joke">
+            — «Никто не смотрит мои старые посты».<br>
+            — «Кроме твоего будущего начальника».
+        </div>
+        <div class="joke">
+            — «Почему мне везде реклама диет? Я же искал только один раз!»<br>
+            — «Алгоритмы не забывают».
+        </div>
+    </div>
+
+    <!-- Слайд 25: Итоговая рефлексия -->
+    <div class="slide" id="slide25">
+        <div style="background: #ffecd6; border-radius: 80px; padding: 50px; text-align: center;">
+            <h2 style="font-size: 56px; color: #1e3a3e;">🌟 ИТОГ</h2>
+            <p style="font-size: 32px;">Ты узнал, что цифровой след остаётся навсегда.</p>
+            <ul style="font-size: 26px; text-align: left; max-width: 700px; margin: 30px auto;">
+                <li>👣 Думай, что публикуешь — это могут увидеть через годы</li>
+                <li>🚫 Не выкладывай личные данные, адрес, паспорт</li>
+                <li>📊 Алгоритмы влияют на самооценку — отписывайся от плохого</li>
+                <li>📝 Сформулируй свои 5 правил</li>
+            </ul>
+            <p style="font-size: 28px;">💪 Береги свой цифровой след и свою самооценку!</p>
+        </div>
+    </div>
+
+    <!-- Слайд 26: Анонс следующего занятия -->
+    <div class="slide" id="slide26">
+        <div style="background: #1e3a3e; color: white; border-radius: 70px; padding: 50px; text-align: center;">
+            <p style="font-size: 48px; font-weight: 800; color: #6abf69;">📢 НА СЛЕДУЮЩЕМ ЗАНЯТИИ</p>
+            <p style="font-size: 32px;">👉 что делать, если уже случилось — взлом, скам, стыд, потеря аккаунта</p>
+            <p style="font-size: 32px;">👉 как вернуть контроль, а не застрять в «я виноват»</p>
+        </div>
+    </div>
+
+    <!-- Слайд 27: Цитата для запоминания -->
+    <div class="slide" id="slide27">
+        <div style="background: #ffe0b0; border-radius: 80px; padding: 50px; text-align: center;">
+            <p style="font-size: 48px; font-weight: 800; color: #1e3a3e;">«То, что ты публикуешь сегодня, увидят завтра».</p>
+            <p style="font-size: 32px; margin-top: 30px;">Думай о последствиях.</p>
+        </div>
+    </div>
+
+    <!-- Слайд 28: Глоссарий -->
+    <div class="slide" id="slide28">
+        <h2>📚 ГЛОССАРИЙ</h2>
+        <div class="grid-2">
+            <div class="card" onclick="toggleAnswer(this)"><p>👣 Цифровой след</p><div class="hidden-answer">Вся информация о тебе в интернете.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>📸 Метаданные</p><div class="hidden-answer">Скрытая информация о фото (дата, место).</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>📍 Геолокация</p><div class="hidden-answer">Метка местоположения.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>🤖 Алгоритм</p><div class="hidden-answer">Программа, которая подбирает контент.</div></div>
+            <div class="card" onclick="toggleAnswer(this)"><p>🧠 Самооценка</p><div class="hidden-answer">Как ты себя ценишь.</div></div>
+        </div>
+    </div>
+
+    <!-- Слайд 29: БОНУС — Ситуация для тренировки -->
+    <div class="slide" id="slide29">
+        <h2>🏋️ ТРЕНИРУЙСЯ ДОМА</h2>
+        <div class="roleplay">Представь: ты хочешь выложить фото с выпускного, где все смеются и веселятся. Что нужно проверить перед публикацией?</div>
+        <div class="question-box"><p>Придумай чек-лист из 3 пунктов.</p>
+            <div class="button" onclick="revealAnswer('trainAnswer')">Пример ответа</div>
+            <div id="trainAnswer" class="hidden-answer">✅ 1) Спросить разрешение у всех на фото. 2) Не выкладывать геолокацию школы. 3) Подумать, увидят ли это учителя.</div>
+        </div>
+    </div>
+
+    <!-- Слайд 30: Завершение -->
+    <div class="slide" id="slide30">
+        <div style="text-align: center; padding: 60px 20px;">
+            <p style="font-size: 64px;">🎉</p>
+            <p style="font-size: 48px; font-weight: 800; color: #1e3a3e;">ТЫ СПРАВИЛСЯ!</p>
+            <p style="font-size: 32px;">Теперь ты знаешь, как управлять своим цифровым следом и не дать алгоритмам испортить настроение.</p>
+            <p style="font-size: 28px; margin-top: 40px;">💪 Береги свою репутацию и самооценку!</p>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="prevSlide()">◀ НАЗАД</button>
+        <button class="nav-btn" onclick="nextSlide()">ВПЕРЁД ▶</button>
+    </div>
+</div>
+
+<script>
+    let current = 1;
+    const total = 30;
+
+    function showSlide(n) {
+        document.querySelectorAll('.slide').forEach((slide, index) => {
+            slide.classList.remove('active');
+            if (index + 1 === n) {
+                slide.classList.add('active');
+            }
+        });
+        document.getElementById('currentSlide').innerText = n;
+    }
+
+    function nextSlide() {
+        if (current < total) {
+            current++;
+            showSlide(current);
+        }
+    }
+
+    function prevSlide() {
+        if (current > 1) {
+            current--;
+            showSlide(current);
+        }
+    }
+
+    function toggleAnswer(card) {
+        const answer = card.querySelector('.hidden-answer');
+        if (answer) {
+            answer.classList.toggle('active-answer');
+            answer.style.display = answer.classList.contains('active-answer') ? 'block' : 'none';
+        }
+    }
+
+    function revealAnswer(id) {
+        const answerDiv = document.getElementById(id);
+        if (answerDiv) {
+            answerDiv.classList.toggle('active-answer');
+            answerDiv.style.display = answerDiv.classList.contains('active-answer') ? 'block' : 'none';
+        }
+    }
+
+    function showTestFeedback(choice) {
+        const fb = document.getElementById('testFeedback');
+        if (choice === 'test2') {
+            fb.innerHTML = '✅ Верно! Фото паспорта — очень опасно.';
+            fb.style.background = '#c8e6c9';
+            fb.style.display = 'block';
+        } else {
+            fb.innerHTML = '❌ Не совсем. Фото паспорта — одна из самых опасных публикаций.';
+            fb.style.background = '#ffcdd2';
+            fb.style.display = 'block';
+        }
+        setTimeout(() => { fb.style.display = 'none'; }, 4000);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+</script>
+</body>
+</html>
